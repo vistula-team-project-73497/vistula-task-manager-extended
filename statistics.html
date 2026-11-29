@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <title>Statistics</title>
-  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Statistics</h1>
@@ -28,10 +27,10 @@
       if (API === '') {
         const config = await (await fetch('config.json')).json();
         API = config.supabaseUrl + '/rest/v1';
-        KEY = config.supabaseKey;
+        KEY = config.supabasePublishableKey;
       }
 
-      const headers = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY };
+      const headers = { apikey: KEY };
 
       const tasks = await (await fetch(API + '/tasks?select=*,categories(name)', { headers })).json();
       const categories = await (await fetch(API + '/categories?select=*', { headers })).json();
