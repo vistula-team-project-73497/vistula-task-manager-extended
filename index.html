@@ -6,5 +6,49 @@
 </head>
 <body>
 <h1>Vistula Task Manager Extended</h1>
+<h2>Categories</h2>
+<p id="status">Loading categories…</p>
+<ul id="categories"></ul>
+<form id="category-form">
+    <label>
+        Category name
+        <input name="categoryName" required>
+    </label>
+    <button type="submit" disabled>Add category</button>
+</form>
+<p id="category-status" role="status"></p>
+<h2>Tasks</h2>
+
+<form id="task-form">
+    <button type="button" id="cancel-edit" hidden>Cancel edit</button>
+    <label>Title <input name="title" required></label>
+    <label>Description <input name="description"></label>
+    <label>
+        Category
+        <select name="category" id="task-category" required>
+            <option value="">Choose a category</option>
+        </select>
+    </label>
+    <button type="submit" disabled>Add task</button>
+</form>
+
+<p id="task-status" role="status"></p>
+<label>
+    Filter by category
+    <select id="filter-category">
+        <option value="">All categories</option>
+    </select>
+</label>
+
+<label>
+    Filter by status
+    <select id="filter-status">
+        <option value="">All statuses</option>
+        <option value="false">Incomplete</option>
+        <option value="true">Completed</option>
+    </select>
+</label>
+<ul id="tasks"></ul>
+<script src="./app.js" defer></script>
 </body>
 </html>
