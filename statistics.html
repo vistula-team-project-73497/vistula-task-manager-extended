@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Statistics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Statistics</h1>
+  <a href="index.html">Back to tasks</a>
+  <p>Made by student ID: <b>71485</b></p>
+
+  <button onclick="loadStats()">Refresh Statistics</button>
+
+  <p>Total tasks: <span id="total">-</span></p>
+  <p>Completed: <span id="completed">-</span></p>
+  <p>Incomplete: <span id="incomplete">-</span></p>
+  <p>Completed %: <span id="percent">-</span></p>
+
+  <h3>Tasks per category</h3>
+  <ul id="perCategory"></ul>
+
+  <script>
+    let API = '';
+    let KEY = '';
+
+    async function loadStats() {
+      if (API === '') {
+        const config = await (await fetch('config.json')).json();
+        API = config.supabaseUrl + '/rest/v1';
+        KEY = config.supabaseKey;
+      }
+
+      const headers = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY };
+
+      const tasks = await (await fetch(API + '/tasks?select=*,categories(name)', { headers })).json();
+      const categories = await (await fetch(API + '/categories?select=*', { headers })).json();
+
+      const total = tasks.length;
+      const done = tasks.filter(t => t.completed).length;
+      const percent = total > 0 ? Math.round(done / total * 100) : 0;
+
+      document.getElementById('total').textContent = total;
+      document.getElementById('completed').textContent = done;
+      document.getElementById('incomplete').textContent = total - done;
+      document.getElementById('percent').textContent = percent + '%';
+
+      const list = document.getElementById('perCategory');
+      list.innerHTML = '';
+      for (const c of categories) {
+        const count = tasks.filter(t => t.category_id === c.id).length;
+        const li = document.createElement('li');
+        li.textContent = c.name + ': ' + count;
+        list.appendChild(li);
+      }
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>
